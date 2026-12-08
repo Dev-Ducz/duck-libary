@@ -1,7 +1,3 @@
--- ============================================================================
-
--- Discord https://discord.com/invite/usv255Pw4t
--- Time: 213056.45 ms | 
 
 if (function()
 	if typeof(game) == "Instance" then
@@ -77,15 +73,15 @@ end)() then
 
 				do
 					pcall(function()
-						game:GetService("StarterGui"):SetCore("SendNotification", { Title = "Vinh Yeager Hub", Text = "Waiting load script...", Duration = 5 })
+						game:GetService("StarterGui"):SetCore("SendNotification", { Title = "Yeager Hub", Text = "Waiting load script...", Duration = 5 })
 					end)
 
 					local v16
 
 					v16 = (function()
 -- ============================================================
--- VINH YEAGER - UI (tach rieng)
--- Ten hub : Vinh Yeager
+-- YEAGER - UI (tach rieng)
+-- Ten hub : Yeager
 -- Logo    : anh meo de thuong (nut vuong bo goc + logo vuong bo goc trong UI)
 -- Cach dung: chay file nay -> lay UI qua  getgenv().VinhUI
 --            hoac dan phan "CHO DE UI" o cuoi file vao ngay duoi.
@@ -108,9 +104,9 @@ local THEMES = {
 	Midnight = { bg = rgb(13, 14, 20), panel = rgb(18, 20, 28), card = rgb(24, 27, 36), line = rgb(38, 42, 58), text = rgb(236, 238, 245), mut = rgb(134, 140, 160), on = rgb(124, 140, 255), off = rgb(48, 52, 70), knobOn = rgb(15, 16, 24), knobOff = rgb(190, 194, 210), btnText = rgb(10, 10, 18) },
 	Crimson = { bg = rgb(14, 10, 11), panel = rgb(20, 15, 16), card = rgb(28, 20, 21), line = rgb(46, 32, 35), text = rgb(246, 234, 236), mut = rgb(154, 132, 136), on = rgb(255, 77, 94), off = rgb(60, 42, 45), knobOn = rgb(20, 10, 12), knobOff = rgb(210, 190, 194), btnText = rgb(20, 8, 10) },
 	Ocean = { bg = rgb(9, 16, 18), panel = rgb(13, 23, 26), card = rgb(18, 33, 39), line = rgb(29, 48, 55), text = rgb(232, 244, 246), mut = rgb(125, 152, 160), on = rgb(39, 211, 230), off = rgb(36, 58, 66), knobOn = rgb(8, 18, 20), knobOff = rgb(190, 214, 220), btnText = rgb(6, 18, 20) },
-	Vinh = { bg = rgb(10, 10, 12), panel = rgb(16, 16, 20), card = rgb(22, 22, 27), line = rgb(70, 58, 104), text = rgb(255, 255, 255), mut = rgb(176, 176, 188), on = rgb(156, 136, 214), off = rgb(52, 52, 60), knobOn = rgb(14, 14, 16), knobOff = rgb(214, 214, 220), btnText = rgb(14, 14, 16) },
+	Yeager = { bg = rgb(10, 10, 12), panel = rgb(16, 16, 20), card = rgb(22, 22, 27), line = rgb(70, 58, 104), text = rgb(255, 255, 255), mut = rgb(176, 176, 188), on = rgb(156, 136, 214), off = rgb(52, 52, 60), knobOn = rgb(14, 14, 16), knobOff = rgb(214, 214, 220), btnText = rgb(14, 14, 16) },
 }
-local T = THEMES.Vinh
+local T = THEMES.Yeager
 local reg, hooks = {}, {}
 local setButtonImage
 
@@ -282,8 +278,8 @@ local logo = new("Frame", { Parent = topbar, Position = UDim2.new(0, 14, 0, 9), 
 bind(logo, "BackgroundColor3", "on")
 local logoImg = new("ImageLabel", { Parent = logo, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0), ScaleType = Enum.ScaleType.Crop, Visible = false, ZIndex = 3 }, { corner(9) })
 local logoTxt = label(logo, "V", 15, Enum.Font.GothamBold, "btnText", UDim2.new(), UDim2.new(1, 0, 1, 0), Enum.TextXAlignment.Center)
-label(topbar, "Vinh Yeager", 14, Enum.Font.GothamBold, "text", UDim2.new(0, 50, 0, 7), UDim2.new(0, 90, 0, 16))
-label(topbar, "Vinh Yeager", 10, Enum.Font.Gotham, "mut", UDim2.new(0, 50, 0, 24), UDim2.new(0, 90, 0, 12))
+label(topbar, "Yeager", 14, Enum.Font.GothamBold, "text", UDim2.new(0, 50, 0, 7), UDim2.new(0, 90, 0, 16))
+label(topbar, "Yeager", 10, Enum.Font.Gotham, "mut", UDim2.new(0, 50, 0, 24), UDim2.new(0, 90, 0, 12))
 
 local tabStrip = new("ScrollingFrame", {
 	Parent = topbar, BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.new(0, 150, 0, 0), Size = UDim2.new(1, -150 - 112, 1, 0),
@@ -673,7 +669,7 @@ local function placeStar()
 end
 placeStar()
 label(side, "Script: ", 10, Enum.Font.Gotham, "mut", UDim2.new(0, 14, 0, 43), UDim2.new(0, 36, 0, 12))
-label(side, "Vinh Yeager", 10, Enum.Font.GothamBold, "text", UDim2.new(0, 48, 0, 43), UDim2.new(1, -60, 0, 12))
+label(side, "Yeager", 10, Enum.Font.GothamBold, "text", UDim2.new(0, 48, 0, 43), UDim2.new(1, -60, 0, 12))
 
 -- avatar
 local avatarBox = new("Frame", { Parent = side, BackgroundTransparency = 1, Position = UDim2.new(0, 10, 0, 60), Size = UDim2.new(1, -20, 0, 188), ClipsDescendants = true })
@@ -936,7 +932,7 @@ end
 local function openThemes()
 	clearPop()
 	popTitle.Text = "Giao diện"
-	local names = { "Vinh", "Mono", "Graphite", "Midnight", "Crimson", "Ocean" }
+	local names = { "Yeager", "Mono", "Graphite", "Midnight", "Crimson", "Ocean" }
 	for i, n in ipairs(names) do
 		local th = THEMES[n]
 		local r = new("TextButton", { Parent = popBody, AutoButtonColor = false, Text = "", Size = UDim2.new(1, 0, 0, 40), LayoutOrder = i, ZIndex = 43 }, { corner(8) })
@@ -1082,7 +1078,7 @@ end)()
 
 getgenv().VinhUI = VinhUILib
 
------------------------------------------------------------------- CAU NOI: UI Vinh Yeager <-> script (tab/section/control, config, thong bao)
+------------------------------------------------------------------ CAU NOI: UI Yeager <-> script (tab/section/control, config, thong bao)
 local VUI = VinhUILib
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -1534,6 +1530,37 @@ local function CreateWindow(opts)
 			function sec:AddKeybind()
 				return { Set = function() end }
 			end
+
+			-- loi o mot control khong duoc lam dung ca script: bao loi + tra ve stub
+			local errCount = 0
+			local function guard(method, makeStub)
+				local orig = sec[method]
+				sec[method] = function(self, c)
+					local ok, res = pcall(orig, self, c)
+					if ok then
+						return res
+					end
+					errCount = errCount + 1
+					local label = type(c) == "table" and c.Name or c
+					warn("[UI] " .. method .. " '" .. tostring(label) .. "': " .. tostring(res))
+					if errCount <= 3 then
+						win.Notify({ Title = "UI error", Content = method .. " '" .. tostring(label) .. "': " .. tostring(res) })
+					end
+					lastRow = Instance.new("Frame")
+					return makeStub(c)
+				end
+			end
+			local function stub(c)
+				return { Value = type(c) == "table" and c.Default or nil, Default = type(c) == "table" and c.Default or nil, Set = function() end, SetValues = function() end }
+			end
+			guard("AddToggle", stub)
+			guard("AddSlider", stub)
+			guard("AddInput", stub)
+			guard("AddButton", stub)
+			guard("AddDropdown", stub)
+			guard("AddLabel", function()
+				return nil
+			end)
 
 			return sec
 		end
@@ -9466,7 +9493,7 @@ end)()
 						if v24 then
 							if v24.HopTo then
 								if v24.HopTo({ v23 }) then
-									log(("[Boss] Hop %* Via Vinh Yeager Finder"):format(arg2), true)
+									log(("[Boss] Hop %* Via Yeager Finder"):format(arg2), true)
 									tbl.WaitFarm(arg, 20)
 									return
 								end
@@ -28052,9 +28079,9 @@ end)()
 					end
 
 					v11 = v16.CreateWindow({
-						Title = "VINH YEAGER HUB",
+						Title = "YEAGER HUB",
 						SubTitle = "B L O X  F R U I T S",
-						Owner = "Vinh Yeager",
+						Owner = "Yeager",
 						Version = "Z 1.0",
 						About = "Blox Fruits auto farm",
 						Discord = "discord.gg/VnHnDCTVCE",
@@ -28070,7 +28097,7 @@ end)()
 					})
 
 					getgenv().__NightHubBfZ = v11
-					-- ===== VINH YEAGER OVERLAY: bang status nhe (cap nhat moi giay) =====
+					-- ===== YEAGER OVERLAY: bang status nhe (cap nhat moi giay) =====
 					do
 						pcall(function()
 							local Players = game:GetService("Players")
@@ -28258,7 +28285,7 @@ end)()
 								TextColor3 = C.Text,
 								TextXAlignment = Enum.TextXAlignment.Left,
 								TextTruncate = Enum.TextTruncate.AtEnd,
-								Text = "Vinh Yeager Hub",
+								Text = "Yeager Hub",
 							}, header)
 							local collapseBtn = new("TextButton", {
 								AnchorPoint = Vector2.new(1, 0.5),
@@ -32383,7 +32410,7 @@ end)()
 						["Servers for the picked boss or island"] = "Server của boss / đảo đang chọn",
 						["Hop until a picked boss is up, then kill it"] = "Hop tới khi có boss đã chọn rồi giết",
 						["Moon, Mirage, Kitsune, raids"] = "Trăng, Mirage, Kitsune, raid",
-						["Vinh Yeager Hub server finder"] = "Bộ tìm server Vinh Yeager Hub",
+						["Yeager Hub server finder"] = "Bộ tìm server Yeager Hub",
 						["Stays once a picked boss is in this server"] = "Dừng hop khi server có boss đã chọn",
 						["Stays once a picked event is in this server"] = "Dừng hop khi server có sự kiện đã chọn",
 						["Optional, joins fresh servers sooner"] = "Không bắt buộc, vào server mới sớm hơn",
@@ -32749,7 +32776,7 @@ end)()
 						["Box around players"] = "Khung quanh người chơi",
 						["Line to players"] = "Đường kẻ tới người chơi",
 						["Health bar beside players"] = "Thanh máu cạnh người chơi",
-						["Vinh Yeager Hop Boss window"] = "Mở cửa sổ Vinh Yeager Hop Boss",
+						["Yeager Hop Boss window"] = "Mở cửa sổ Yeager Hop Boss",
 						["Spends gear points as soon as you get them"] = "Có điểm gear là tự cộng ngay",
 						["AUTO FARM"] = "TỰ ĐỘNG CÀY",
 						["LAW RAID"] = "RAID LAW",
@@ -65564,6 +65591,7 @@ end)()
 			nightZHub.AddAuto(v11:AddTab({ Name = "Event" }):AddSection({ Name = "Island Secrets", Desc = "Sea 1 secret quests", Icon = "eye" }), tbl29)
 
 			do
+				local pvpOk, pvpErr = pcall(function()
 				local Players5 = game:GetService("Players")
 				local RunService = game:GetService("RunService")
 				local ReplicatedStorage2 = game:GetService("ReplicatedStorage")
@@ -66239,21 +66267,58 @@ end)()
 						return tbl30.Circle
 					end
 
-					if Drawing then
-						if type(Drawing.new) == "function" then
-							local circle = Drawing.new("Circle")
-							circle.Thickness = 1.5
-							circle.NumSides = 48
-							circle.Filled = false
-							circle.Transparency = 1
-							circle.Color = Color3.new(0.92156863212585449, 0.15686275064945221, 0.15686275064945221)
-							tbl30.Circle = circle
-							return circle
-						end
-
-						return tbl30.Circle
+					-- vong FOV bang GUI: chay duoc ca khi executor khong co Drawing
+					local ok, proxy = pcall(function()
+						local holder = Instance.new("ScreenGui")
+						holder.Name = game:GetService("HttpService"):GenerateGUID(false)
+						holder.ResetOnSpawn = false
+						holder.IgnoreGuiInset = true
+						holder.DisplayOrder = 150
+						holder.Parent = (v11 and v11.Gui and v11.Gui.Parent) or game:GetService("CoreGui")
+						local ring = Instance.new("Frame")
+						ring.Name = "FovRing"
+						ring.AnchorPoint = Vector2.new(0.5, 0.5)
+						ring.BackgroundTransparency = 1
+						ring.BorderSizePixel = 0
+						ring.Active = false
+						ring.Visible = false
+						ring.Parent = holder
+						local corner = Instance.new("UICorner")
+						corner.CornerRadius = UDim.new(0.5, 0)
+						corner.Parent = ring
+						local stroke = Instance.new("UIStroke")
+						stroke.Thickness = 1.5
+						stroke.Color = Color3.fromRGB(235, 40, 40)
+						stroke.Parent = ring
+						local state = { Visible = false, Position = Vector2.zero, Radius = tbl30.Fov }
+						return setmetatable({}, {
+							__index = function(_, k)
+								if k == "Remove" or k == "Destroy" then
+									return function()
+										pcall(function()
+											holder:Destroy()
+										end)
+									end
+								end
+								return state[k]
+							end,
+							__newindex = function(_, k, v)
+								state[k] = v
+								if k == "Visible" then
+									ring.Visible = v == true
+								elseif k == "Position" then
+									ring.Position = UDim2.fromOffset(v.X, v.Y)
+								elseif k == "Radius" then
+									ring.Size = UDim2.fromOffset(v * 2, v * 2)
+								elseif k == "Color" then
+									stroke.Color = v
+								end
+							end,
+						})
+					end)
+					if ok then
+						tbl30.Circle = proxy
 					end
-
 					return tbl30.Circle
 				end
 
@@ -66957,7 +67022,14 @@ end)()
 				RunService:UnbindFromRenderStep("NightZPvp")
 
 				RunService:BindToRenderStep("NightZPvp", Enum.RenderPriority.Camera.Value + 2, function(arg)
-					pcall(tbl32.Frame, arg)
+					local ok, err = pcall(tbl32.Frame, arg)
+					if not ok and not tbl30.FrameErr then
+						tbl30.FrameErr = tostring(err)
+						warn("[PvP] " .. tbl30.FrameErr)
+						pcall(function()
+							v11.Notify({ Title = "PvP error", Content = tbl30.FrameErr })
+						end)
+					end
 				end)
 
 				task.spawn(function()
@@ -67026,6 +67098,17 @@ end)()
 						return
 					end
 				end)
+				end)
+				if pvpOk then
+					pcall(function()
+						v11.Notify({ Title = "PvP", Content = "PvP loaded" })
+					end)
+				else
+					warn("[PvP] load error: " .. tostring(pvpErr))
+					pcall(function()
+						v11.Notify({ Title = "PvP load error", Content = tostring(pvpErr) })
+					end)
+				end
 			end
 
 			do
@@ -69002,7 +69085,7 @@ end)()
 					v11.Notify({ Title = "Hop Server", Content = tbl30.Status or "Idle" })
 				end)
 
-				nightZHub.Button(v20, "Open Hop Script", "Mở Hop Script", "Vinh Yeager Hop Boss window", function()
+				nightZHub.Button(v20, "Open Hop Script", "Mở Hop Script", "Yeager Hop Boss window", function()
 					task.spawn(function()
 						local ok, result = pcall(function()
 							loadstring(game:HttpGet("https://nighthub.site/HopScript.lua"))()
@@ -70433,7 +70516,7 @@ end)()
 					if v19 then
 						return { Kind = tbl31.Activity(v19), Mode = "Compact", Title = v19, Value = v19 }
 					end
-					return { Kind = "Idle", Mode = "Idle", Title = "Vinh Yeager Hub" }
+					return { Kind = "Idle", Mode = "Idle", Title = "Yeager Hub" }
 				end
 
 				tbl31.Detail = function()
@@ -70448,7 +70531,7 @@ end)()
 						beli = data
 					end
 
-					local tbl46 = { Kind = "Travel", Mode = "Expanded", Title = tbl31.StatusText() or "Vinh Yeager Hub" }
+					local tbl46 = { Kind = "Travel", Mode = "Expanded", Title = tbl31.StatusText() or "Yeager Hub" }
 					local v19 = tbl31.Lang("Beli ", "Beli ")
 					local v20 = tostring
 					local v21 = beli
@@ -71085,7 +71168,7 @@ end)()
 									Boat = tbl31.Lang("Boat", "Thuyền"),
 									Kick = "Security",
 									Weapon = tbl31.Lang("Weapon", "Vũ Khí"),
-								})[alert.Tag] or "Vinh Yeager Hub"
+								})[alert.Tag] or "Yeager Hub"
 
 								v23.Sub = alert.Text
 								v23.Value = ""
@@ -72815,7 +72898,7 @@ end)()
 					if tbl32.Alive then
 						local insert = table.insert
 						local queue = tbl32.Queue
-						local tbl38 = { Title = tostring(arg or "Vinh Yeager Hub") }
+						local tbl38 = { Title = tostring(arg or "Yeager Hub") }
 						local v19 = tostring
 						local v20, str3
 
@@ -73224,14 +73307,14 @@ end)()
 					local v19 = tbl37.Chunk()
 
 					if v19 then
-						tbl34.Push(arg.title or arg.label or "Vinh Yeager Hub", tbl35.Lang("Vinh Yeager Hub updating…", "Vinh Yeager Hub đang cập nhật…"), 3)
+						tbl34.Push(arg.title or arg.label or "Yeager Hub", tbl35.Lang("Yeager Hub updating…", "Yeager Hub đang cập nhật…"), 3)
 						task.wait(3)
 						pcall(v11.Destroy)
 						task.defer(v19)
 						return
 					end
 
-					tbl34.Push(arg.title or arg.label or "Vinh Yeager Hub", tbl35.Lang("Update available, re-execute the script", "Có bản cập nhật, chạy lại script nhé"), 12)
+					tbl34.Push(arg.title or arg.label or "Yeager Hub", tbl35.Lang("Update available, re-execute the script", "Có bản cập nhật, chạy lại script nhé"), 12)
 				end
 
 				tbl37.Run = function(arg)
