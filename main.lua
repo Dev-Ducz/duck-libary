@@ -11814,7 +11814,7 @@ end
     end
     self.Library = library
     local created, window = pcall(library.CreateWindow, library, {
-        Title = "Yeager Hub", Desc = "- Blox Fruits", Image = YEAGER_LOGO,
+        Title = "Yeager Hub", Desc = "- Blox Fruit", Image = YEAGER_LOGO,
     })
     if not created or type(window) ~= "table" then self:Log("ui", window or "Window unavailable."); return false end
     self.Window, self.BuildingUI, self.Toggles = window, true, {}
@@ -11987,7 +11987,7 @@ end
     pcall(function()
         tabs.Discord:AddDiscordInvite({
             Title = "Yeager Hub",
-            Description = "A community for Yeager Hub Users -- official scripts, updates, and support in one place.",
+            Description = "Anh Em Vào Nhóm để Hóng Update Nha!.",
             Invite = "https://discord.gg/VWUMybACKb",
         })
     end)
