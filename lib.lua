@@ -1,22 +1,169 @@
-
-if getgenv().RealKid then 
-	if game.CoreGui:FindFirstChild("RealKid Hub GUI") then
+if getgenv().WaveZ then 
+	if game.CoreGui:FindFirstChild("WaveZ Hub GUI") then
 		for i, v in ipairs(game.CoreGui:GetChildren()) do
-			if string.find(v.Name,  "RealKid Hub") then
+			if string.find(v.Name,  "WaveZ Hub") then
 				v:Destroy()
 			end
 		end
 	end
 end
-getgenv().RealKid = true
+getgenv().WaveZ = true
 getgenv().Config = true 
 
 local DisableAnimation = game.Players.LocalPlayer.PlayerGui:FindFirstChild('TouchGui')
+local WaveZLogoAsset = (function()
+	local LOGO_B64 = {
+	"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",
+	"gesEPsDj/wO4XDOnx3h3IAAAAABJRU5ErkJggg==",
+	}
+	local function dec(data)
+		local alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+		local map = {}
+		for i = 1, 64 do map[alphabet:byte(i)] = i - 1 end
+		local out, n, acc, bits = {}, 0, 0, 0
+		for i = 1, #data do
+			local v = map[data:byte(i)]
+			if v then
+				acc = acc * 64 + v
+				bits = bits + 6
+				if bits >= 8 then
+					bits = bits - 8
+					local byte = math.floor(acc / 2 ^ bits)
+					acc = acc - byte * 2 ^ bits
+					n = n + 1
+					out[n] = string.char(byte)
+				end
+			end
+		end
+		return table.concat(out)
+	end
+	local ok, res = pcall(function()
+		if type(writefile) ~= "function" or type(getcustomasset) ~= "function" then return nil end
+		local dir = "WaveZHubLogo"
+		if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder(dir) then makefolder(dir) end
+		local path = dir .. "/logo_wave.png"
+		if not (type(isfile) == "function" and isfile(path)) then writefile(path, dec(table.concat(LOGO_B64))) end
+		return getcustomasset(path)
+	end)
+	if ok and type(res) == "string" and res ~= "" then return res end
+	return "rbxassetid://96220014754961"
+end)()
 local T1UIColor = {
 	["Border Color"] = Color3.fromRGB(0, 170, 255),
 	["Click Effect Color"] = Color3.fromRGB(230, 230, 230),
 	["Setting Icon Color"] = Color3.fromRGB(230, 230, 230),
-	["Logo Image"] = "rbxassetid://96220014754961",
+	["Logo Image"] = WaveZLogoAsset,
 	["Search Icon Color"] = Color3.fromRGB(240, 240, 230),
 	["Search Icon Highlight Color"] = Color3.fromRGB(0, 170, 255),
 	["GUI Text Color"] = Color3.fromRGB(235, 235, 230),
@@ -99,7 +246,7 @@ end
 
 Library_Function.Gui = Instance.new('ScreenGui')
 Library_Function.Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.Gui.Name = 'RealKid Hub GUI'
+Library_Function.Gui.Name = 'WaveZ Hub GUI'
 Library_Function.Gui.Enabled = false
 
 getgenv().ReadyForGuiLoaded = false
@@ -115,11 +262,11 @@ end)
 
 Library_Function.NotiGui = Instance.new('ScreenGui')
 Library_Function.NotiGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.NotiGui.Name = 'RealKid Hub Notification'
+Library_Function.NotiGui.Name = 'WaveZ Hub Notification'
 
 Library_Function.HideGui = Instance.new('ScreenGui')
 Library_Function.HideGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.HideGui.Name = 'RealKid Hub Btn'
+Library_Function.HideGui.Name = 'WaveZ Hub Btn'
 
 
 local btnHide = Instance.new('TextButton', Library_Function.HideGui) 
@@ -134,33 +281,39 @@ btnHideFrame.AnchorPoint = Vector2.new(0, 1)
 btnHideFrame.Size = UDim2.new(0, 50, 0, 50)
 btnHideFrame.Position = UDim2.new(0, 0, 1, 0)
 btnHideFrame.Name = "dut dit"
-btnHideFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-btnHideFrame.BackgroundTransparency = getgenv().UIToggled and 0 or .25
+btnHideFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+btnHideFrame.BackgroundTransparency = getgenv().UIToggled and 0 or .2
 
 local imgHide = Instance.new('ImageLabel', btnHide)
 imgHide.AnchorPoint = Vector2.new(0, 0)
 imgHide.Image = getgenv().UIColor["Logo Image"]
 imgHide.BackgroundTransparency = 1
-imgHide.Size = UDim2.new(0, getgenv().UIToggled and (getgenv().T1 and 30 or 40) or (getgenv().T1 and 25 or 30), 0, getgenv().UIToggled and (getgenv().T1 and 30 or 40) or (getgenv().T1 and 25 or 30))
+imgHide.Size = UDim2.new(0, getgenv().UIToggled and 46 or 38, 0, getgenv().UIToggled and 46 or 38)
+imgHide.ScaleType = Enum.ScaleType.Fit
 imgHide.AnchorPoint = Vector2.new(.5, .5)
 imgHide.Position = UDim2.new(.5, 0, .5, 0)
 
 local UICornerBtnHide = Instance.new("UICorner")
 UICornerBtnHide.Parent = btnHideFrame
-UICornerBtnHide.CornerRadius = UDim.new(1, 0)
+UICornerBtnHide.CornerRadius = UDim.new(0.22, 0)
+local UIStrokeBtnHide = Instance.new("UIStroke")
+UIStrokeBtnHide.Parent = btnHideFrame
+UIStrokeBtnHide.Color = getgenv().UIColor["Border Color"]
+UIStrokeBtnHide.Thickness = 2
+UIStrokeBtnHide.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 
 Library.ToggleUI = function()
 	getgenv().UIToggled = not getgenv().UIToggled
-	local sizeXY = getgenv().UIToggled and (getgenv().T1 and 30 or 40) or (getgenv().T1 and 25 or 30)
+	local sizeXY = getgenv().UIToggled and 46 or 38
 	TweenService:Create(imgHide, TweenInfo.new(DisableAnimation and 0 or .25), {
 		Size = UDim2.new(0, sizeXY, 0, sizeXY)
 	}):Play()
 	TweenService:Create(btnHideFrame, TweenInfo.new(DisableAnimation and 0 or .25), {
 		BackgroundTransparency = getgenv().UIToggled and 0 or .25
 	}):Play()
-	if game.CoreGui:FindFirstChild("RealKid Hub GUI") then
+	if game.CoreGui:FindFirstChild("WaveZ Hub GUI") then
 		for a, b in ipairs(game.CoreGui:GetChildren()) do
-			if b.Name == "RealKid Hub GUI" then
+			if b.Name == "WaveZ Hub GUI" then
 				b.Enabled = getgenv().UIToggled
 			end
 		end
@@ -168,9 +321,9 @@ Library.ToggleUI = function()
 end
 
 Library.DestroyUI = function()
-	if game.CoreGui:FindFirstChild("RealKid Hub GUI") then
+	if game.CoreGui:FindFirstChild("WaveZ Hub GUI") then
 		for i, v in ipairs(game.CoreGui:GetChildren()) do
-			if string.find(v.Name,  "RealKid Hub") then
+			if string.find(v.Name,  "WaveZ Hub") then
 				v:Destroy()
 			end
 		end
@@ -317,7 +470,7 @@ local libCreateNoti = function(Setting)
 	local colorG = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[2])
 	local colorB = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[3])
 	local color = colorR .. ',' .. colorG .. ',' .. colorB
-    TextLabelNoti.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring("RealKid Hub") .. "</font> " .. tostring(getgenv().TitleNameNoti or "")
+    TextLabelNoti.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring("WaveZ Hub") .. "</font> " .. tostring(getgenv().TitleNameNoti or "")
     
 	TextLabelNoti.Name = "TextLabelNoti"
 	TextLabelNoti.Parent = Topnoti
@@ -424,7 +577,7 @@ function Library:Notify(Setting, bypass)
 end
 
 function Library:CreateWindow(Setting)
-    local TitleNameMain = Setting.Title or "RealKid Hub"
+    local TitleNameMain = Setting.Title or "WaveZ Hub"
     getgenv().MainDesc = Setting.Desc or Setting.Subtitle or ""
     
     if Setting.Image then
@@ -607,7 +760,7 @@ function Library:CreateWindow(Setting)
 	local colorG = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[2])
 	local colorB = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[3])
 	local color = colorR .. ',' .. colorG .. ',' .. colorB
-    TextLabelMain.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring(TitleNameMain or "RealKid Hub") .. "</font> " .. tostring(getgenv().MainDesc or "")
+    TextLabelMain.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring(TitleNameMain or "WaveZ Hub") .. "</font> " .. tostring(getgenv().MainDesc or "")
 
 	PageControl.Name = "Background1"
 	PageControl.Parent = Concacmain
